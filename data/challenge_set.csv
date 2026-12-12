@@ -1,0 +1,99 @@
+text,label,lang,category,note,batch
+Votre colis est bloqué au centre de tri. Payez 12 DH de frais de douane ici : bit.ly/colis-ma24,spam,fr,colis,classique arnaque livraison,v1
+"LIVRAISON: votre colis n'a pas pu être livré, adresse incomplète. Mettez à jour sous 24h: suivi-colis-ma.top",spam,fr,colis,urgence + faux domaine,v1
+"Bonjour, votre paquet est en attente. Confirmez le paiement de 9,90 DH pour la relivraison : tinyurl.com/relivr",spam,fr,colis,petit montant,v1
+Dernier avis : votre colis sera retourné à l'expéditeur. Réglez les frais maintenant : colis-express.info/pay,spam,fr,colis,menace de retour,v1
+Votre carte bancaire a été suspendue suite à une activité inhabituelle. Réactivez-la : securite-carte.net/verif,spam,fr,banque,phishing bancaire,v1
+ALERTE SÉCURITÉ: une connexion suspecte a été détectée sur votre compte. Confirmez votre identité ici: bit.ly/sec-cpt,spam,fr,banque,majuscules + lien court,v1
+Votre banque : votre accès sera bloqué aujourd'hui. Envoyez-nous le code reçu par SMS pour le maintenir.,spam,fr,banque,demande de code sans lien,v1
+"Cher client, un virement de 4 500 DH est en attente. Validez-le en saisissant vos identifiants : banque-valid.com",spam,fr,banque,montant + identifiants,v1
+Remboursement d'impôt de 1 250 DH disponible. Remplissez le formulaire avec vos coordonnées bancaires : impots-rembourse.org,spam,fr,remboursement,faux remboursement,v1
+Vous avez droit à un remboursement de votre opérateur de 300 DH. Cliquez pour le recevoir : rembours-op.net,spam,fr,remboursement,,v1
+"Assurance maladie : votre dossier est incomplet, votre remboursement est suspendu. Mettez à jour : bit.ly/dossier-am",spam,fr,remboursement,,v1
+Félicitations ! Vous avez gagné un iPhone 16. Réclamez votre cadeau avant minuit : gagnant-cadeau.fr,spam,fr,gain,gain classique,v1
+Vous êtes notre 1000e visiteur ! Un bon d'achat de 2000 DH vous attend. Répondez OUI pour le recevoir.,spam,fr,gain,sans lien,v1
+GRATUIT : tentez votre chance et gagnez 10 000 DH en cash. Envoyez JEU au 7171 (5 DH/SMS),spam,fr,gain,numéro surtaxé,v1
+"Recrutement : travail à domicile, 800 DH par jour, sans expérience. Contactez-nous sur WhatsApp au 06 12 34 56 78",spam,fr,emploi,faux emploi,v1
+Offre d'emploi : aimer des vidéos et gagner 500 DH par jour. Inscription gratuite : job-facile.click,spam,fr,emploi,,v1
+"Nous avons vu votre CV. Poste disponible immédiatement, salaire 15 000 DH. Payez 200 DH de frais de dossier : rh-recrute.biz",spam,fr,emploi,frais avant embauche,v1
+Investissez 1 000 DH en crypto et recevez 10 000 DH en une semaine. Garantie 100 % : crypto-gain.pro,spam,fr,crypto,,v1
+"Opportunité unique : notre robot de trading double votre argent. Places limitées, inscrivez-vous vite : bit.ly/robot-trade",spam,fr,crypto,,v1
+"Maman c'est moi, j'ai cassé mon téléphone, c'est mon nouveau numéro. Peux-tu m'envoyer 1 500 DH vite ? Je t'explique après.",spam,fr,famille,arnaque au proche sans lien,v1
+Votre abonnement a expiré. Renouvelez maintenant pour éviter la coupure de votre ligne : renouv-abonnement.com,spam,fr,abonnement,,v1
+"Votre compte de streaming est suspendu, le paiement a échoué. Mettez à jour votre carte : stream-paiement.net",spam,fr,abonnement,,v1
+Amende impayée : régularisez 350 DH sous 48h pour éviter une majoration. Paiement : amende-reglement.info,spam,fr,amende,administration,v1
+Votre numéro a été sélectionné pour un prêt de 50 000 DH sans justificatif. Répondez PRET pour en profiter.,spam,fr,pret,,v1
+"Gr@tuit !!! G@gnez un c@deau maintenant, cl1quez ici : bit.ly/c4deau",spam,fr,obfuscation,caractères remplacés,v1
+"V o t r e   c o l i s   e s t   b l o q u é , payez ici : colis-ma.top",spam,fr,obfuscation,lettres espacées,v1
+🎁🎁 Cadeau exclusif pour vous 🎁🎁 Réclamez-le ➡️ bit.ly/kdo-24 ⏰ expire ce soir,spam,fr,obfuscation,emojis,v1
+Votre colis a été livré au point relais. Retrait possible jusqu'à samedi avec votre pièce d'identité.,ham,fr,livraison_legit,livraison sans lien ni paiement,v1
+Votre commande n°48213 a été expédiée. Livraison prévue demain entre 9h et 12h.,ham,fr,livraison_legit,,v1
+"Le livreur est passé mais vous étiez absent. Il repassera demain, pas besoin de rappeler.",ham,fr,livraison_legit,,v1
+Votre code de vérification est 482913. Ne le communiquez à personne.,ham,fr,otp,OTP légitime avec mot code,v1
+"Paiement de 245,00 DH accepté chez SUPERMARCHE CENTRE le 12/12 à 18h02.",ham,fr,banque_legit,notification bancaire réelle,v1
+Votre virement de 1 000 DH vers Karim a bien été effectué.,ham,fr,banque_legit,montant mais légitime,v1
+"Rappel : votre rendez-vous chez le dentiste est demain à 10h30. En cas d'empêchement, appelez le cabinet.",ham,fr,rdv,,v1
+"Urgent : rappelle-moi quand tu peux, on doit finir les slides du projet avant ce soir !",ham,fr,ami_urgent,urgence entre amis,v1
+"Tu as gagné le pari, je te dois un café 😂 on se voit demain à la fac ?",ham,fr,ami,gagné mais légitime,v1
+"Salut, t'as vu le cours de NLP ? Le prof a mis les TPs sur la plateforme.",ham,fr,ami,,v1
+"C'est gratuit ce soir au cinéma pour les étudiants, tu viens avec nous ?",ham,fr,ami_promo,gratuit mais légitime,v1
+"Maman, je rentre tard ce soir, ne m'attends pas pour dîner.",ham,fr,famille,famille légitime,v1
+Peux-tu m'envoyer 200 DH pour le cadeau de Sara ? Je te rembourse lundi.,ham,fr,ami_argent,demande d'argent légitime,v1
+"Soldes d'hiver chez nous : -30 % sur tout le magasin jusqu'à dimanche. Pour vous désabonner, répondez STOP.",ham,fr,promo_legit,promo légitime,v1
+Votre facture d'électricité de décembre est disponible dans votre espace client.,ham,fr,facture_legit,,v1
+"La réunion de demain est déplacée à 14h, salle B12.",ham,fr,travail,,v1
+"Bonne nouvelle, j'ai eu le stage ! On fête ça samedi ?",ham,fr,ami,,v1
+N'oublie pas d'acheter du pain en rentrant stp,ham,fr,famille,,v1
+"Ton colis est arrivé chez moi, je te le garde jusqu'à demain.",ham,fr,ami,colis légitime,v1
+"Ton abonnement à la salle de sport expire fin du mois, pense à le renouveler à l'accueil.",ham,fr,abonnement_legit,,v1
+"Le TP est noté sur 20, rendu avant vendredi minuit sur la plateforme.",ham,fr,etudes,,v1
+Ok je t'appelle dans 5 minutes,ham,fr,ami,très court,v1
+Your parcel could not be delivered due to an unpaid customs fee of $1.99. Pay now: parcel-track-help.com,spam,en,colis,modern delivery scam,v1
+USPS: your package is on hold. Update your address within 24 hours: bit.ly/usps-upd,spam,en,colis,,v1
+Your bank account has been locked due to suspicious activity. Verify your identity: secure-verify-login.com,spam,en,banque,,v1
+"We detected an unusual sign-in. If this wasn't you, reply with the 6-digit code we just sent.",spam,en,banque,code request no link,v1
+"Hi mum, I lost my phone, this is my new number. Can you send me $300 urgently? I'll explain later.",spam,en,famille,family impersonation,v1
+Earn $500 a day working from home! No experience needed. Message us on WhatsApp now.,spam,en,emploi,,v1
+Congratulations! You have been selected for a $1000 Walmart gift card. Claim here: giftcard-claim.top,spam,en,gain,,v1
+Your Netflix payment failed. Update your billing details to avoid suspension: billing-update.net,spam,en,abonnement,,v1
+"Invest $250 in Bitcoin today and earn $5000 in 7 days, guaranteed returns: btc-profit.pro",spam,en,crypto,,v1
+Tax refund of $820 pending. Submit your bank details to receive it: irs-refund-portal.org,spam,en,remboursement,,v1
+"FR33 PR1ZE!!! U hav b33n ch0sen, txt W1N to 80888 n0w",spam,en,obfuscation,leetspeak,v1
+"W i n  a  f r e e  i P h o n e  today, click: bit.ly/fr33ph0ne",spam,en,obfuscation,spaced letters,v1
+Final notice: your car warranty is about to expire. Call 1-800-555-0199 to renew.,spam,en,warranty,,v1
+Your verification code is 739201. Do not share it with anyone.,ham,en,otp,,v1
+Your order #55120 has shipped and will arrive Thursday.,ham,en,livraison_legit,,v1
+Payment of $42.10 at CITY GROCERY approved on 12/12.,ham,en,banque_legit,,v1
+Can you send me $20 for the pizza? I'll pay you back tomorrow.,ham,en,ami_argent,,v1
+"URGENT: call me back, the meeting moved to 3pm!",ham,en,ami_urgent,,v1
+Free pizza in the student lounge after class today!,ham,en,ami_promo,free but legit,v1
+Did you win the match yesterday? Call me when you're free.,ham,en,ami,win but legit,v1
+Your dentist appointment is confirmed for Monday at 9:00 AM.,ham,en,rdv,,v1
+"Hey, are we still on for dinner tonight?",ham,en,ami,,v1
+Your package was delivered to your front door at 2:14 PM.,ham,en,livraison_legit,,v1
+Reminder: your library books are due on Friday.,ham,en,rdv,,v1
+"Mom, I'll be home late, don't wait up.",ham,en,famille,,v1
+"Bonjour, c'est le service client. Votre compte présente une anomalie, rappelez-nous rapidement pour éviter sa fermeture.",spam,fr,banque,sans lien ni montant,v2
+"Salut c'est moi, j'ai changé de numéro. Tu peux m'acheter une carte prépayée et m'envoyer le code ? Urgent stp",spam,fr,famille,sans lien ni montant,v2
+"Félicitations, vous avez été tiré au sort pour gagner une voiture neuve. Répondez avec votre nom et votre adresse.",spam,fr,gain,sans lien ni montant,v2
+Votre livreur n'a pas pu vous joindre. Répondez avec votre numéro de carte pour reprogrammer la livraison.,spam,fr,colis,sans lien ni montant,v2
+"Service des impôts : une erreur a été détectée sur votre déclaration, transmettez votre RIB par retour de SMS.",spam,fr,remboursement,sans lien ni montant,v2
+Votre ligne sera suspendue dans 2 heures. Répondez OUI pour confirmer votre identité.,spam,fr,abonnement,sans lien ni montant,v2
+"Coucou ma chérie, je suis bloqué à l'aéroport à l'étranger, envoie-moi de l'argent par transfert dès que tu peux.",spam,fr,famille,sans lien ni montant,v2
+Vous avez une récompense fidélité en attente. Répondez CADEAU pour la recevoir.,spam,fr,gain,sans lien ni montant,v2
+Voici le lien du Drive pour le projet : drive.google.com/projet-nlp,ham,fr,ami_lien,légitime avec lien,v2
+"Le resto est à 150 DH par personne, ça te va ?",ham,fr,ami_argent,légitime avec montant,v2
+"Je t'ai envoyé les 300 DH pour la location, tu peux vérifier ?",ham,fr,ami_argent,légitime avec montant,v2
+"La facture d'internet est de 249 DH ce mois-ci, on partage ?",ham,fr,facture_legit,légitime avec montant,v2
+Lien de la réunion de demain : meet.google.com/abc-defg-hij,ham,fr,travail,légitime avec lien,v2
+"Le livre coûte 120 DH à la librairie, sinon il est en ligne sur bibliotheque-fac.ma",ham,fr,etudes,légitime avec lien + montant,v2
+Appelle-moi au 06 61 22 33 44 quand tu arrives à la gare.,ham,fr,ami,légitime avec numéro,v2
+"Les billets du match sont à 50 DH, je t'en prends un ?",ham,fr,ami_argent,légitime avec montant,v2
+Your account will be closed today. Reply with your full name and date of birth to keep it active.,spam,en,banque,no link no amount,v2
+"Hey it's me, new number. Can you buy me some gift cards and send me the codes? I'll pay you back.",spam,en,famille,no link no amount,v2
+You have been chosen for an exclusive reward. Reply YES to claim it before it expires.,spam,en,gain,no link no amount,v2
+This is your bank's fraud team. Please reply with the code we just sent to stop the transaction.,spam,en,banque,no link no amount,v2
+Here's the link to the slides: docs.google.com/presentation/xyz,ham,en,ami_lien,legit with link,v2
+"Dinner was $45 total, you owe me $15.",ham,en,ami_argent,legit with amount,v2
+"I sent you $200 for the rent, let me know when you get it.",ham,en,ami_argent,legit with amount,v2
+Call me at 555 201 3344 when you land.,ham,en,ami,legit with phone,v2

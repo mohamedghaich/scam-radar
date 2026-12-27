@@ -131,6 +131,7 @@ async function load(thr, first) {
   if (first) fillNumbers(R);
   table(R); errors();
 }
+if ($("#resultats")) {
 let tt;
 $("#thr").addEventListener("input", (e) => {
   const v = parseFloat(e.target.value); $("#thrVal").textContent = num(v);
@@ -139,6 +140,7 @@ $("#thr").addEventListener("input", (e) => {
 $("#errModel").addEventListener("change", errors);
 $("#errType").addEventListener("change", errors);
 load(0.5, true).catch(() => { $("#metricsTable").innerHTML = "<tr><td>Résultats indisponibles (lancer train_eval.py).</td></tr>"; });
+}
 
 /* ---------- piéger ---------- */
 const LEET = { a: "4", e: "3", i: "1", o: "0", s: "5" };

@@ -11,16 +11,7 @@
 
   <header class="head">
     <h1>Scam Radar</h1>
-    <p class="byline">Détecter les SMS d'arnaque, en anglais et en français.<br>
-      Projet 7 du module NLP, Master Science et Ingénierie de données.
-      Mohamed Ghaich, Mouad Ghouichat, Abdellah Bella. Décembre 2026.</p>
-    <nav class="toc">
-      <a href="#tester">Tester un message</a>
-      <a href="#methode">Comment on a fait</a>
-      <a href="#resultats">Ce qu'on a trouvé</a>
-      <a href="#pieger">Piéger le modèle</a>
-      <a href="#limites">Limites</a>
-    </nav>
+    <p class="byline">Ce SMS est-il une arnaque ? </p>
   </header>
 
   <section id="tester">
@@ -56,98 +47,6 @@
     </div>
   </section>
 
-  <section id="methode">
-    <h2>Comment on a fait</h2>
-
-    <p>On est partis du jeu de données <a href="https://archive.ics.uci.edu/dataset/228/sms+spam+collection">SMS Spam Collection</a>
-      de l'UCI (Almeida et Hidalgo, 2011), le même que dans le TP 5.1 du cours. Il contient 5 574 SMS en anglais. Après avoir retiré
-      les doublons, il en reste <span data-k="uci">5 158</span>, dont 13 % de spam. On en garde 80 % pour l'entraînement
-      (<span data-k="train">4 126</span> messages) et 20 % pour le test.</p>
-
-    <p>Le problème, c'est que ces SMS datent de 2012 et qu'ils sont tous en anglais. Les arnaques qu'on reçoit aujourd'hui au Maroc
-      parlent de colis bloqués, de cartes bancaires suspendues ou de faux recrutements, et souvent en français. On a donc écrit
-      nous-mêmes 98 SMS de test (65 en français, 33 en anglais). Tous sont inventés. Les modèles ne les voient jamais pendant l'entraînement.</p>
-
-    <p>Le pipeline est court :</p>
-    <pre class="pipe">SMS ──► nettoyage ──► représentation ──► régression logistique ──► probabilité d'arnaque
-            │                  ├─ A : TF-IDF (mots + morceaux de mots)
-            │                  └─ B : embeddings MiniLM multilingue
-            └─ liens → &lt;url&gt;, montants → &lt;money&gt;, numéros → &lt;phone&gt;</pre>
-
-    <p>Le modèle A, c'est l'approche classique du cours : on compte les mots et les bouts de mots, et une régression logistique apprend
-      lesquels sentent le spam. Le modèle B passe d'abord la phrase dans
-      <code>paraphrase-multilingual-MiniLM-L12-v2</code>, un petit modèle pré-entraîné qui transforme une phrase en vecteur de 384 nombres.
-      L'intérêt : deux phrases qui veulent dire la même chose en anglais et en français tombent à peu près au même endroit.
-      On n'a pas ré-entraîné MiniLM, seulement la régression logistique par-dessus.</p>
-
-    <p>À côté, quelques règles simples (expressions régulières) repèrent les signaux classiques : lien raccourci, urgence,
-      demande de code, montant. Elles servent à expliquer, pas à décider. On ne voulait pas mélanger nos règles avec ce que
-      les modèles ont appris, sinon impossible de savoir qui fait le travail.</p>
-  </section>
-
-  <section id="resultats">
-    <h2>Ce qu'on a trouvé</h2>
-
-    <p>Au départ, on s'attendait à un résultat simple : A marche en anglais et s'écroule en français, B tient dans les deux langues.
-      Ce n'est pas ce qui s'est passé.</p>
-
-    <h3>En anglais, A gagne</h3>
-    <p>Sur les 1 032 SMS de test de l'UCI, A obtient un F1 de <b data-m="tfidf.uci_test.f1"></b> et B de <b data-m="embed.uci_test.f1"></b>.
-      Le vocabulaire du spam UCI est très reconnaissable (<i>txt</i>, <i>claim</i>, <i>prize</i>, des numéros surtaxés), et compter les mots suffit.
-      Attention à l'accuracy : un modèle qui répond toujours « normal » aurait <span data-k="baseline"></span> d'accuracy
-      sans attraper un seul spam. C'est pour ça qu'on regarde surtout le rappel et le F1.</p>
-
-    <h3>En français, A s'en sort… pour une mauvaise raison</h3>
-    <p>Sur nos 65 SMS français, A a un F1 de <b data-m="tfidf.challenge_fr.f1"></b>, presque autant que B (<b data-m="embed.challenge_fr.f1"></b>).
-      Bizarre pour un modèle qui n'a jamais vu un mot de français. En regardant les erreurs, on a compris : dans nos arnaques
-      françaises, presque toutes contenaient un lien ou un montant, et après le nettoyage ces éléments deviennent
-      <code>&lt;url&gt;</code> et <code>&lt;money&gt;</code>, qui sont les mêmes dans toutes les langues. A ne lit pas le français, il repère la forme
-      d'une arnaque.</p>
-    <p>Pour le vérifier, on a ré-entraîné A sans ces jetons. Son F1 en français tombe à <b data-m="tfidf_nocue.challenge_fr.f1"></b>.</p>
-
-    <h3>Sur les cas difficiles, personne n'est bon</h3>
-    <p>Du coup, on a ajouté 24 messages plus vicieux : des arnaques sans lien ni montant (« Salut c'est moi, j'ai changé de numéro… »)
-      et des messages normaux qui en contiennent (« Le resto est à 150 DH, ça te va ? »). On les a écrits <em>après</em> avoir vu
-      les premiers résultats, il faut le savoir en lisant les chiffres. Sur ces 32 cas difficiles, A tombe à <b data-m="tfidf.challenge_hard.f1"></b>,
-      B fait <b data-m="embed.challenge_hard.f1"></b>. B se laisse moins avoir par les liens et les montants, mais il rate encore
-      beaucoup de choses. Avec si peu de messages, c'est une tendance, pas une preuve.</p>
-
-    <figure>
-      <img src="/reports/pr_curves.png" alt="Courbes precision-recall des trois modèles sur les quatre jeux de test">
-      <figcaption>Figure 1. Courbes precision-recall. Rouge : A, bleu-vert : B, gris : A sans les jetons. De gauche à droite :
-        test UCI, nos SMS anglais, nos SMS français, cas difficiles.</figcaption>
-    </figure>
-
-    <h3>Tous les chiffres</h3>
-    <p class="note">Classe positive : arnaque. Le seuil de décision est réglable. En le baissant, on rate moins d'arnaques, mais on
-      déclenche plus de fausses alertes.</p>
-    <p class="thr"><label for="thr">Seuil : <b id="thrVal">0,50</b></label>
-      <input type="range" id="thr" min="0.05" max="0.95" step="0.05" value="0.5"></p>
-    <div class="table-wrap"><table class="metrics" id="metricsTable"></table></div>
-    <p class="note">« A + B » est la moyenne des deux probabilités. On l'a ajoutée à la fin par curiosité. Elle est la meilleure sur
-      l'UCI et sur nos SMS français, mais pas sur les cas difficiles.</p>
-
-    <figure>
-      <img src="/reports/confusion_matrices.png" alt="Matrices de confusion des modèles A et B">
-      <figcaption>Figure 2. Matrices de confusion au seuil 0,5 (ligne du haut : A, ligne du bas : B).</figcaption>
-    </figure>
-
-    <h3>Les mots qui comptent le plus pour A</h3>
-    <div class="words">
-      <div><p class="words__t">côté arnaque</p><ol id="wordsSpam"></ol></div>
-      <div><p class="words__t">côté message normal</p><ol id="wordsHam"></ol></div>
-    </div>
-    <p class="note">Les trois jetons qu'on a créés au nettoyage (<code>&lt;phone&gt;</code>, <code>&lt;url&gt;</code>, <code>&lt;money&gt;</code>) sont
-      en tête côté arnaque, ce qui va dans le sens de ce qu'on a vu plus haut. Côté normal, « gt » et « lt » sont des restes de
-      code HTML (<code>&amp;lt;</code>, <code>&amp;gt;</code>) qui traînent dans le corpus UCI.</p>
-
-    <h3>Quelques erreurs</h3>
-    <p>Erreurs de <select id="errModel"><option value="tfidf">A</option><option value="embed">B</option></select>
-      sur nos 98 SMS :
-      <select id="errType"><option value="spam">arnaques ratées</option><option value="ham">fausses alertes</option></select></p>
-    <ul class="errors" id="errors"></ul>
-  </section>
-
   <section id="pieger">
     <h2>Piéger le modèle</h2>
     <p>Prenez une arnaque et modifiez-la jusqu'à ce que les modèles la laissent passer (risque sous 50 %).
@@ -159,23 +58,8 @@
     </div>
   </section>
 
-  <section id="limites">
-    <h2>Limites</h2>
-    <ul>
-      <li>98 messages de test, c'est peu, et c'est nous qui les avons écrits. Nos habitudes d'écriture biaisent forcément le résultat.</li>
-      <li>Les 24 cas difficiles ont été ajoutés après une première évaluation, pour mettre en évidence le biais des liens et montants.</li>
-      <li>Le corpus d'entraînement date de 2012 et ne contient que de l'anglais.</li>
-      <li>On ne vérifie pas les liens (on ne les ouvre jamais). Un vrai filtre regarderait aussi le domaine.</li>
-      <li>Le cas « Salut c'est moi, j'ai changé de numéro » passe sous les radars des deux modèles. Sans exemple de ce genre à
-        l'entraînement, c'est difficile de faire mieux.</li>
-    </ul>
-    <p>Pour aller plus loin, on essaierait d'ajouter quelques centaines de SMS français à l'entraînement, ou de fine-tuner un modèle
-      multilingue plutôt que de le garder figé.</p>
-  </section>
-
   <footer class="foot">
-    Données : Almeida, T.A., Gómez Hidalgo, J.M. (2011), <i>SMS Spam Collection</i>, UCI Machine Learning Repository.
-    Code : Python, scikit-learn, sentence-transformers, FastAPI.
+    <a href="rapport.html">Méthode et résultats détaillés</a>
   </footer>
 </div>
 <script src="app.js"></script>
